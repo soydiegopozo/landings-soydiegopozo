@@ -259,7 +259,7 @@ footer .proof{color:var(--fg);font-weight:600}
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
         </div>
         <h3>Es gratis, pero solo para quienes se registran</h3>
-        <p>Déjame tu WhatsApp y desbloqueas la calculadora al instante. Con ella sabes:</p>
+        <p>Déjame tus datos y desbloqueas la calculadora al instante. Con ella sabes:</p>
         <ul>
           <li>Lo máximo que puedes pagar por venta, por conversación y por clic.</li>
           <li>Si tu costo por compra está en verde, en amarillo o en rojo.</li>
@@ -361,7 +361,7 @@ footer .proof{color:var(--fg);font-weight:600}
   <div class="wrap">
     <p class="eyebrow">Recursos</p>
     <h2>Todos los recursos</h2>
-    <p class="lead">Cada recurso es gratis. Te pido tu WhatsApp para mandártelo.</p>
+    <p class="lead">Cada recurso es gratis. Te pido tu nombre, correo y WhatsApp para mandártelo.</p>
 
     <div class="grid">
       <article class="card res">
@@ -439,13 +439,17 @@ footer .proof{color:var(--fg);font-weight:600}
   <div class="box">
     <button class="close" type="button" id="mClose" aria-label="Cerrar">&times;</button>
     <div id="mForm">
-      <h3 id="mTitle">Déjame tu WhatsApp y te mando el recurso</h3>
+      <h3 id="mTitle">Déjame tus datos y te mando el recurso</h3>
       <p class="about" id="mAbout"></p>
       <form id="lead-form" novalidate>
         <p class="notice" id="previewNotice" hidden>Vista previa: todavía no está conectado el Hub, así que el contacto NO se guarda.</p>
         <label class="f">
           <span class="l">Tu nombre</span>
           <span class="field"><input id="fNombre" name="name" autocomplete="given-name" required placeholder="Cómo te llamas"></span>
+        </label>
+        <label class="f">
+          <span class="l">Tu correo</span>
+          <span class="field"><input id="fMail" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="tucorreo@gmail.com"></span>
         </label>
         <label class="f">
           <span class="l">Tu WhatsApp</span>
@@ -455,7 +459,7 @@ footer .proof{color:var(--fg);font-weight:600}
         <p class="err" id="fErr" hidden></p>
         <button class="btn block" type="submit" id="fSubmit">Mándame el recurso</button>
       </form>
-      <p class="priv" id="privLine">Al enviar, aceptas que use tu nombre y tu WhatsApp solo para darte acceso y avisarte de recursos nuevos.<span id="privLink" hidden> <a href="#" target="_blank" rel="noopener">Aviso de privacidad</a></span></p>
+      <p class="priv" id="privLine">Al enviar, aceptas que use tu nombre, tu correo y tu WhatsApp solo para darte acceso y avisarte de recursos nuevos.<span id="privLink" hidden> <a href="#" target="_blank" rel="noopener">Aviso de privacidad</a></span></p>
     </div>
 
     <div id="mOk" class="ok" hidden>
@@ -553,6 +557,7 @@ var CONFIG = {
   // El Hub exige nombre y WhatsApp en cada llamada: un mismo teléfono es un solo lead y las demás fuentes se suman a él.
   function capturePayload(lead, source, data) {
     var p = { source: source, contact: { name: lead.name, whatsapp: lead.phone }, consent: true, hp: $("fHp") ? $("fHp").value : "", tracking: tracking() };
+    if (lead.email) p.contact.email = lead.email;
     if (data) p.data = data;
     return p;
   }
@@ -584,6 +589,7 @@ var CONFIG = {
     if (e && e.status === 429) return "Demasiados intentos seguidos. Espera un rato e intenta de nuevo.";
     if (e && e.status === 400 && /WhatsApp/i.test(e.message)) return "Revisa tu WhatsApp: escríbelo con lada (10 dígitos).";
     if (e && e.status === 400 && /nombre/i.test(e.message)) return "Escribe tu nombre.";
+    if (e && e.status === 400 && /correo/i.test(e.message)) return "Revisa tu correo: parece que le falta algo.";
     return fallback;
   }
   function initPixel(id) {
@@ -609,7 +615,7 @@ var CONFIG = {
 
   /* ---------- modal de registro ---------- */
   var modal = $("modal"), lastFocus = null, context = "calculadora", busy = false;
-  var CALC_ABOUT = "Es gratis. Déjame tu WhatsApp y desbloqueas la calculadora al instante.";
+  var CALC_ABOUT = "Es gratis. Déjame tus datos y desbloqueas la calculadora al instante.";
   function openModal(source, about) {
     context = source;
     lastFocus = document.activeElement;
@@ -645,7 +651,7 @@ var CONFIG = {
           toast(errorText(e, "No pude guardarlo. Intenta de nuevo."));
         }).then(function () { b.disabled = false; });
       } else {
-        openModal(source, "Todavía lo estoy terminando. Déjame tu WhatsApp y te aviso cuando salga: " + name + ". Con tu registro también desbloqueas la calculadora.");
+        openModal(source, "Todavía lo estoy terminando. Déjame tus datos y te aviso cuando salga: " + name + ". Con tu registro también desbloqueas la calculadora.");
       }
     });
   });
@@ -654,14 +660,16 @@ var CONFIG = {
     e.preventDefault();
     if (busy) return;
     var name = $("fNombre").value.trim();
+    var email = $("fMail").value.trim().toLowerCase();
     var digits = $("fWa").value.replace(/\D/g, "");
     var err = $("fErr"), msg = "";
     if (name.length < 2) msg = "Escribe tu nombre.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) msg = "Escribe un correo válido.";
     else if (digits.length < 10 || digits.length > 15) msg = "Escribe tu WhatsApp con lada (10 dígitos).";
     if (msg) { err.textContent = msg; err.hidden = false; return; }
     err.hidden = true;
 
-    var l = { name: name, phone: digits };
+    var l = { name: name, phone: digits, email: email };
     busy = true;
     var btn = $("fSubmit"); btn.disabled = true; btn.textContent = "Guardando…";
     sendToHub(capturePayload(l, context)).then(function (r) {
