@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recursos gratis para conseguir clientes | Soy Diego Pozo</title>
+<meta name="description" content="Calculadora, reto y plantillas gratis para conseguir clientes con tu propio sistema de tráfico, sin perder dinero ni depender de una agencia.">
+<link rel="canonical" href="https://diegopozo.com/recursos">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Recursos gratis para conseguir clientes | Soy Diego Pozo">
+<meta property="og:description" content="Calculadora, reto y plantillas gratis para conseguir clientes con tu propio sistema de tráfico, sin perder dinero ni depender de una agencia.">
+<meta property="og:url" content="https://diegopozo.com/recursos">
+<meta name="theme-color" content="#0E0F0B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
+<style>
+:root{
+  --bg:#0E0F0B;
+  --card:#171A12;
+  --card-2:#1D2116;
+  --line:#2A3020;
+  --fg:#F1F3EA;
+  --soft:#C9D0BF;
+  --faint:#8C9480;
+  --accent:#7FD43A;
+  --accent-ink:#0E0F0B;
+  --accent-soft:rgba(127,212,58,.14);
+  --green:#7FD43A; --yellow:#F2C94C; --red:#F26A4F;
+  --font-display:"Fraunces", Georgia, "Times New Roman", serif;
+  --font-body:"Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius:18px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(900px 420px at 85% -80px, rgba(127,212,58,.13), transparent 70%)}
+a{color:var(--accent)}
+img,svg{display:block;max-width:100%}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* preview bar (se oculta sola cuando todo está conectado) */
+.preview-bar{background:#2A2410;border-bottom:1px solid #4a3f17;color:#F3DFA0;font-size:13px;padding:9px 18px;text-align:center}
+.preview-bar b{color:#FFE9A8}
+
+/* header */
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg)}
+.brand img{height:34px;width:auto}
+.brand .word{font-family:var(--font-display);font-weight:700;font-size:20px;letter-spacing:.02em;display:none}
+.brand .name{font-weight:600;font-size:15px;color:var(--soft)}
+.top .wa-link{font-size:14px;font-weight:600;text-decoration:none;color:var(--accent);border:1px solid var(--line);padding:8px 13px;border-radius:999px;white-space:nowrap}
+.top .wa-link:hover{border-color:var(--accent)}
+
+/* hero */
+.hero{padding:34px 0 8px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:7px 12px;border-radius:999px}
+.pill svg{width:14px;height:14px}
+h1,h2,h3{font-family:var(--font-display);font-weight:700;letter-spacing:-.01em;line-height:1.12;margin:0}
+h1{font-size:clamp(34px,8.5vw,56px);margin:16px 0 14px}
+.hero p.sub{font-size:clamp(16px,2.8vw,19px);color:var(--soft);max-width:600px;margin:0}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;font-size:16px;text-decoration:none;border:0;border-radius:13px;padding:14px 20px;cursor:pointer;background:var(--accent);color:var(--accent-ink);min-height:50px;transition:transform .12s ease, filter .12s ease}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn.block{width:100%}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.wa-cta{margin-top:26px;display:flex;flex-direction:column;gap:14px;border-color:#33401f;background:linear-gradient(135deg,#1B2313,#171A12)}
+.wa-cta .t{display:flex;gap:14px;align-items:flex-start}
+.wa-cta .ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent)}
+.wa-cta h3{font-size:20px}
+.wa-cta p{margin:4px 0 0;color:var(--soft);font-size:15px}
+
+section{padding-top:56px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+section > .wrap > h2{font-size:clamp(26px,6vw,36px)}
+section > .wrap > p.lead{color:var(--soft);margin:10px 0 0;max-width:640px}
+
+/* calculator */
+.calc{margin-top:22px;padding:0;overflow:hidden}
+.calc .inputs{padding:20px;display:grid;gap:16px}
+label.f{display:flex;flex-direction:column}
+label.f .field{margin-top:auto}
+label.f .l{display:block;font-weight:600;font-size:15px;margin-bottom:3px}
+label.f .h{display:block;font-size:13px;color:var(--faint);margin-bottom:7px}
+.field{display:flex;align-items:center;background:var(--card-2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.field:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.field .u{padding:0 0 0 14px;color:var(--faint);font-weight:600}
+.field .u.r{padding:0 14px 0 0}
+.field input{flex:1;min-width:0;font:inherit;font-size:17px;font-weight:600;color:var(--fg);background:transparent;border:0;outline:0;padding:13px 14px}
+.field input::placeholder{color:#59614C;font-weight:500}
+.preset{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.preset button{font:inherit;font-size:14px;font-weight:600;color:var(--accent);background:transparent;border:1px dashed #3a4a24;border-radius:10px;padding:9px 12px;cursor:pointer}
+.preset button:hover{border-color:var(--accent)}
+.preset small{color:var(--faint);font-size:13px}
+
+.results{border-top:1px solid var(--line);background:#12150E;padding:20px;display:grid;gap:18px}
+.empty{color:var(--soft);margin:0}
+.err{color:#F3B3A6;margin:0;font-size:14px}
+.metrics{display:grid;gap:10px}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.metric .k{color:var(--soft);font-size:14px}
+.metric .v{font-family:var(--font-display);font-weight:700;font-size:24px;white-space:nowrap}
+.metric.main{border-color:#33401f}
+.metric.main .v{color:var(--accent)}
+.metric.warn .v{color:var(--yellow)}
+.metric.neg .v{color:var(--red)}
+.metric small{display:block;color:var(--faint);font-size:12.5px;margin-top:2px}
+
+.light{border-radius:16px;border:1px solid var(--line);padding:18px;background:var(--card);display:flex;gap:16px;align-items:center}
+.bulbs{display:flex;flex-direction:column;gap:7px;background:#0A0B08;border:1px solid var(--line);padding:10px 9px;border-radius:14px;flex:none}
+.bulb{width:22px;height:22px;border-radius:50%;background:#262B1E;transition:background .2s, box-shadow .2s}
+.light[data-s="verde"] .b-g{background:var(--green);box-shadow:0 0 16px var(--green)}
+.light[data-s="amarillo"] .b-y{background:var(--yellow);box-shadow:0 0 16px var(--yellow)}
+.light[data-s="rojo"] .b-r{background:var(--red);box-shadow:0 0 16px var(--red)}
+.light .tag{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:0 0 4px;color:var(--faint)}
+.light[data-s="verde"] .tag{color:var(--green)}
+.light[data-s="amarillo"] .tag{color:var(--yellow)}
+.light[data-s="rojo"] .tag{color:var(--red)}
+.light .msg{font-family:var(--font-display);font-weight:700;font-size:21px;line-height:1.2;margin:0}
+.light .ratio{color:var(--soft);font-size:14px;margin:6px 0 0}
+
+.rules h3{font-size:17px;margin-bottom:10px}
+.rules ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rules li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--soft);padding:10px 12px;border-radius:12px;border:1px solid transparent}
+.rules li .d{flex:none;width:10px;height:10px;border-radius:50%;margin-top:7px}
+.rules li.on{background:var(--card);border-color:var(--line);color:var(--fg)}
+.rules li b{color:var(--fg)}
+.send{display:grid;gap:8px}
+.send small{color:var(--faint);font-size:13px}
+
+
+/* candado */
+.lock{margin-top:22px;display:grid;gap:12px;justify-items:start;border-color:#33401f;background:linear-gradient(135deg,#1B2313,#171A12)}
+.lock-ic{width:52px;height:52px;border-radius:14px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.lock h3{font-size:clamp(22px,5vw,28px)}
+.lock p{margin:0;color:var(--soft)}
+.lock ul{margin:0;padding-left:20px;color:var(--soft)}
+.lock li{margin:4px 0}
+.lock .btn{margin-top:6px}
+
+
+/* resultado guardado (página de gracias de la calculadora) */
+.recap{background:linear-gradient(135deg,#1B2313,#171A12);border:1px solid #33401f;border-radius:16px;padding:18px;display:grid;gap:12px}
+.recap .tag{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.recap h3{font-size:22px}
+.recap ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.recap li{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:6px}
+.recap li b{color:var(--fg);white-space:nowrap}
+.recap small{color:var(--faint);font-size:13px}
+
+/* resource grid */
+.grid{display:grid;gap:14px;margin-top:22px}
+.res{display:flex;flex-direction:column;gap:12px}
+.res .head{display:flex;align-items:center;gap:12px}
+.res .ico{flex:none;width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.res .ico svg{width:22px;height:22px}
+.res .type{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.res h3{font-size:21px}
+.res p{margin:0;color:var(--soft);font-size:15px;flex:1}
+.res .soon{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--yellow);background:rgba(242,201,76,.1);border-radius:999px;padding:4px 10px;align-self:flex-start}
+
+/* da el salto */
+.steps{display:grid;gap:14px;margin-top:22px}
+.step{display:flex;flex-direction:column;gap:12px}
+.step .n{font-family:var(--font-display);font-weight:700;color:var(--accent);font-size:15px}
+.step h3{font-size:22px}
+.step p{margin:0;color:var(--soft)}
+.step .when{display:inline-block;margin-top:2px;font-weight:600;color:var(--fg)}
+.step.premium{border-style:dashed}
+
+footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 44px}
+footer p{margin:0 0 8px;color:var(--soft);font-size:15px}
+footer .proof{color:var(--fg);font-weight:600}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:end center;background:rgba(5,6,4,.72);padding:0}
+.modal .box{width:100%;max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:24px 20px calc(22px + env(safe-area-inset-bottom,0px));max-height:92vh;overflow:auto}
+.modal h3{font-size:24px;margin-bottom:6px}
+.modal .about{color:var(--soft);margin:0 0 16px}
+.modal .snap{font-size:14px;background:var(--card-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--soft);margin:0 0 14px}
+.modal form{display:grid;gap:14px}
+.modal .close{float:right;background:transparent;border:0;color:var(--soft);font-size:26px;line-height:1;cursor:pointer;padding:2px 6px}
+.modal .priv{font-size:13px;color:var(--faint);margin:12px 0 0}
+.hpw{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.priv a{color:var(--accent)}
+.notice{font-size:13.5px;background:#2A2410;border:1px solid #4a3f17;color:#F3DFA0;border-radius:12px;padding:10px 12px;margin:0 0 14px}
+.ok h3{color:var(--accent)}
+@media (min-width:640px){
+  .modal{place-items:center;padding:20px}
+  .modal .box{border-radius:22px}
+  .grid{grid-template-columns:1fr 1fr}
+  .inputs{grid-template-columns:1fr 1fr}
+  .inputs .full{grid-column:1/-1}
+  .metrics{grid-template-columns:1fr 1fr}
+  .metrics .span2{grid-column:1/-1}
+  .wa-cta{flex-direction:row;align-items:center;justify-content:space-between}
+  .wa-cta .btn{flex:none}
+}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#F1F3EA;color:#0E0F0B;font-weight:600;font-size:14px;border-radius:12px;padding:11px 16px;z-index:60;max-width:calc(100% - 32px);text-align:center}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none !important}}
+</style>
+</head>
+<body>
+
+<div class="preview-bar" id="previewBar" hidden></div>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/" aria-label="Soy Diego Pozo">
+      <img src="logo-nave-oscuro-transparente.png" alt="NAVE" id="logoImg" width="34" height="34">
+      <span class="word" id="logoWord">NAVE</span>
+      <span class="name">Soy Diego Pozo</span>
+    </a>
+    <a class="wa-link" data-link="group" href="#">WhatsApp</a>
+  </header>
+
+  <div class="hero">
+    <span class="pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2.5 0-4-1-4-2.5S9.5 3 11 4c1 .7 1 2 1 4zm0 0c2.5 0 4-1 4-2.5S14.5 3 13 4c-1 .7-1 2-1 4z"/></svg>
+      Gratis para todos
+    </span>
+    <h1>Recursos gratis para conseguir clientes</h1>
+    <p class="sub">Herramientas y plantillas que uso todos los días en mis campañas. Úsalas, y cuando quieras da el salto al sistema completo.</p>
+  </div>
+
+  <div class="card wa-cta">
+    <div class="t">
+      <div class="ic" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
+      </div>
+      <div>
+        <h3>Únete a la comunidad de WhatsApp</h3>
+        <p>Aquí aviso cuando sale un recurso nuevo.</p>
+      </div>
+    </div>
+    <a class="btn" data-link="group" href="#">Unirme →</a>
+  </div>
+</div>
+
+<!-- CALCULADORA -->
+<section id="calculadora">
+  <div class="wrap">
+    <p class="eyebrow">Calculadora NAVE</p>
+    <h2>¿Cuánto puedes pagar por venta, por conversación y por clic sin perder dinero?</h2>
+    <p class="lead">Mete tus números y el semáforo te dice si esperar, subirle o apagarlo.</p>
+
+    <div id="calcMount">
+      <div class="card lock" id="lockCard">
+        <div class="lock-ic" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </div>
+        <h3>Es gratis, pero solo para quienes se registran</h3>
+        <p>Déjame tu WhatsApp y desbloqueas la calculadora al instante. Con ella sabes:</p>
+        <ul>
+          <li>Lo máximo que puedes pagar por venta, por conversación y por clic.</li>
+          <li>Si tu costo por compra está en verde, en amarillo o en rojo.</li>
+        </ul>
+        <button type="button" class="btn block" id="lockBtn">Desbloquear la calculadora</button>
+      </div>
+    </div>
+
+    <!-- La calculadora vive aquí y solo se inserta en la página después del registro -->
+    <template id="calcTpl">
+    <div class="card calc">
+      <div class="inputs">
+        <label class="f">
+          <span class="l">Precio o comisión por venta</span>
+          <span class="h">Lo que te deja una venta.</span>
+          <span class="field"><span class="u">$</span><input id="precio" inputmode="decimal" autocomplete="off" placeholder="199"></span>
+        </label>
+        <label class="f">
+          <span class="l">Costo de entregar el producto o servicio por venta</span>
+          <span class="h">Sin contar anuncios. Si no tienes, deja 0.</span>
+          <span class="field"><span class="u">$</span><input id="entrega" inputmode="decimal" autocomplete="off" placeholder="0"></span>
+        </label>
+        <label class="f">
+          <span class="l">De cada 100 conversaciones por WhatsApp, ¿cuántas cierran en venta?</span>
+          <span class="h">Ejemplo: 10.</span>
+          <span class="field"><input id="cierre" inputmode="decimal" autocomplete="off" placeholder="10"><span class="u r">%</span></span>
+        </label>
+        <label class="f">
+          <span class="l">De cada 100 clics, ¿cuántas conversaciones llegan a WhatsApp?</span>
+          <span class="h">Ejemplo: 20.</span>
+          <span class="field"><input id="conv" inputmode="decimal" autocomplete="off" placeholder="20"><span class="u r">%</span></span>
+        </label>
+        <label class="f full">
+          <span class="l">Costo por compra que te está dando Meta hoy <span style="color:var(--faint);font-weight:500">(opcional, para el semáforo)</span></span>
+          <span class="h">Lo ves en el Administrador de anuncios.</span>
+          <span class="field"><span class="u">$</span><input id="actual" inputmode="decimal" autocomplete="off" placeholder="190.29"></span>
+        </label>
+        <div class="preset full">
+          <button type="button" id="presetBtn">Cargar preset NAVE Inmobiliario</button>
+          <small id="presetNote" hidden>Son mis números reales de arranque: precio $199 y costo por compra $190.29. Los porcentajes de cierre y de conversación son ejemplos: cámbialos por tus números reales.</small>
+        </div>
+      </div>
+
+      <div class="results" aria-live="polite" id="results">
+        <p class="empty" id="emptyMsg">Mete tu precio y tus dos porcentajes para ver tu resultado.</p>
+        <p class="err" id="errMsg" hidden></p>
+        <div id="out" hidden>
+          <div class="metrics">
+            <div class="metric main span2"><div><span class="k">Lo máximo que puedes pagar por venta</span><small>Precio menos costo de entrega.</small></div><span class="v" id="mVenta">—</span></div>
+            <div class="metric"><div><span class="k">Máximo por conversación de WhatsApp</span><small>Máximo por venta × % de cierre.</small></div><span class="v" id="mConv">—</span></div>
+            <div class="metric"><div><span class="k">Máximo por clic</span><small>Máximo por conversación × % de conversación.</small></div><span class="v" id="mClic">—</span></div>
+            <div class="metric warn"><div><span class="k">Alarma por conversación</span><small>El doble del máximo.</small></div><span class="v" id="aConv">—</span></div>
+            <div class="metric warn"><div><span class="k">Alarma por clic</span><small>El doble del máximo.</small></div><span class="v" id="aClic">—</span></div>
+            <div class="metric span2" id="margenBox" hidden><div><span class="k">Margen por venta con tu costo actual</span><small>Máximo por venta menos tu costo por compra.</small></div><span class="v" id="mMargen">—</span></div>
+          </div>
+        </div>
+
+        <div class="light" id="light" data-s="none" hidden>
+          <div class="bulbs" aria-hidden="true"><span class="bulb b-r"></span><span class="bulb b-y"></span><span class="bulb b-g"></span></div>
+          <div>
+            <p class="tag" id="lightTag">Semáforo</p>
+            <p class="msg" id="lightMsg">Mete tu costo por compra actual.</p>
+            <p class="ratio" id="lightRatio"></p>
+          </div>
+        </div>
+
+        <div class="rules" id="rules" hidden>
+          <h3>Qué hacer según el color</h3>
+          <ul>
+            <li data-r="verde"><span class="d" style="background:var(--green)"></span><span><b>Verde:</b> si ya tienes 5 ventas o más por debajo del límite, súbele 20% al presupuesto.</span></li>
+            <li data-r="amarillo"><span class="d" style="background:var(--yellow)"></span><span><b>Amarillo:</b> espera, no le subas. Vigila un día más.</span></li>
+            <li data-r="rojo"><span class="d" style="background:var(--red)"></span><span><b>Rojo:</b> apágalo o revisa oferta, creativo y cierre por WhatsApp.</span></li>
+            <li data-r="extra"><span class="d" style="background:var(--faint)"></span><span>Si gasta su tope sin ventas, apágalo. Si Meta sigue aprendiendo, espera.</span></li>
+          </ul>
+        </div>
+
+        <div class="send" id="saveBox" hidden>
+          <button type="button" class="btn block" id="saveBtn">Guardar mi resultado</button>
+          <small>Se guarda en tu registro para que Diego lo vea cuando hablen.</small>
+          <p class="err" id="saveErr" hidden></p>
+        </div>
+
+        <div class="recap" id="recap" hidden>
+          <p class="tag">Resultado guardado</p>
+          <h3>Este es tu resultado completo</h3>
+          <ul id="recapList"></ul>
+          <a class="btn block" data-link="group" href="#">Unirme al grupo de WhatsApp →</a>
+          <small>Es tu decisión: nadie te escribe si no entras tú al grupo.</small>
+        </div>
+
+      </div>
+    </div>
+    </template>
+  </div>
+</section>
+
+<!-- RECURSOS -->
+<section id="recursos">
+  <div class="wrap">
+    <p class="eyebrow">Recursos</p>
+    <h2>Todos los recursos</h2>
+    <p class="lead">Cada recurso es gratis. Te pido tu WhatsApp para mandártelo.</p>
+
+    <div class="grid">
+      <article class="card res">
+        <div class="head">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg></div>
+          <span class="type">Calculadora</span>
+        </div>
+        <h3>Calculadora NAVE con Semáforo</h3>
+        <p>Descubre cuánto puedes pagar por venta, por conversación y por clic sin perder dinero.</p>
+        <button type="button" class="btn" id="calcCardBtn">Desbloquear gratis</button>
+      </article>
+
+      <article class="card res">
+        <div class="head">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
+          <span class="type">Reto</span>
+        </div>
+        <span class="soon">Próximamente</span>
+        <h3>Reto de 7 días</h3>
+        <p>Arma tu sistema de captación en 7 días, un paso por día.</p>
+        <button type="button" class="btn ghost" data-capture="Reto de 7 días" data-source="reto-7-dias">Avísame cuando salga</button>
+      </article>
+
+      <article class="card res">
+        <div class="head">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5v-17z"/><path d="M4 21.5A2.5 2.5 0 0 0 6.5 22H20v-3"/><path d="M9 7h7M9 11h5"/></svg></div>
+          <span class="type">Biblioteca</span>
+        </div>
+        <span class="soon">Próximamente</span>
+        <h3>Biblioteca NAVE</h3>
+        <p>Plantillas, guiones y checklists para captar clientes.</p>
+        <button type="button" class="btn ghost" data-capture="Biblioteca NAVE" data-source="biblioteca">Avísame cuando salga</button>
+      </article>
+
+      <article class="card res">
+        <div class="head">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6a1 1 0 0 1 1 1v1h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2V4a1 1 0 0 1 1-1z"/><path d="M8.5 13l2.2 2.2L15.5 10.5"/></svg></div>
+          <span class="type">Plantilla</span>
+        </div>
+        <span class="soon">Próximamente</span>
+        <h3>Plantilla: Evaluador de oferta</h3>
+        <p>Revisa si tu oferta aguanta pauta antes de gastar un peso.</p>
+        <button type="button" class="btn ghost" data-capture="Plantilla: Evaluador de oferta" data-source="plantilla-oferta">Avísame cuando salga</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- DA EL SALTO -->
+<section id="salto" hidden>
+  <div class="wrap">
+    <p class="eyebrow">Siguiente paso</p>
+    <h2>Cuando quieras dar el salto al sistema completo</h2>
+
+    <div class="steps">
+      <article class="card step">
+        <h3>Masterclass gratis</h3>
+        <p>“3 Errores que te hacen perder dinero con tus anuncios”.</p>
+        <span class="when">Jueves 3 de diciembre · 7:00 PM hora CDMX · en vivo por Zoom</span>
+        <a class="btn" data-link="group" href="#">Aparta tu lugar</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <p>Soy Diego Pozo — Consultor en sistemas de captación de clientes.</p>
+    <p class="proof">6+ años, 50+ marcas, $2M+ USD gestionados en publicidad.</p>
+  </footer>
+</div>
+
+<!-- MODAL DE CAPTURA -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="box">
+    <button class="close" type="button" id="mClose" aria-label="Cerrar">&times;</button>
+    <div id="mForm">
+      <h3 id="mTitle">Déjame tu WhatsApp y te mando el recurso</h3>
+      <p class="about" id="mAbout"></p>
+      <form id="lead-form" novalidate>
+        <p class="notice" id="previewNotice" hidden>Vista previa: todavía no está conectado el Hub, así que el contacto NO se guarda.</p>
+        <label class="f">
+          <span class="l">Tu nombre</span>
+          <span class="field"><input id="fNombre" name="name" autocomplete="given-name" required placeholder="Cómo te llamas"></span>
+        </label>
+        <label class="f">
+          <span class="l">Tu WhatsApp</span>
+          <span class="field"><input id="fWa" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="998 123 4567"></span>
+        </label>
+        <div class="hpw" aria-hidden="true"><label>Sitio web <input id="fHp" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <p class="err" id="fErr" hidden></p>
+        <button class="btn block" type="submit" id="fSubmit">Mándame el recurso</button>
+      </form>
+      <p class="priv" id="privLine">Al enviar, aceptas que use tu nombre y tu WhatsApp solo para darte acceso y avisarte de recursos nuevos.<span id="privLink" hidden> <a href="#" target="_blank" rel="noopener">Aviso de privacidad</a></span></p>
+    </div>
+
+    <div id="mOk" class="ok" hidden>
+      <h3 id="okTitle">Listo</h3>
+      <p class="about" id="okText"></p>
+      <p class="notice" id="okNotice" hidden>Vista previa: el contacto no se guardó porque falta conectar el Hub.</p>
+      <div style="display:grid;gap:10px">
+        <button type="button" class="btn block" id="okUse">Usar la calculadora</button>
+        <a class="btn ghost block" data-link="group" href="#">Unirme al grupo de WhatsApp →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* ==========================================================================
+   CONFIGURACIÓN — lo único que hay que llenar para publicar
+   ========================================================================== */
+var CONFIG = {
+  // Enlace del grupo GENERAL de WhatsApp (no el de Operación NAVE).
+  WHATSAPP_GROUP_URL: "https://chat.whatsapp.com/Jdp7QZyar4b26ws6R0Q68c",
+  // Endpoint de captura del Hub propio de Soy Diego Pozo (POST, JSON). Termina en /api/capture/soydiegopozo.
+  // Ejemplo: "https://hub.diegopozo.com/api/capture/soydiegopozo". El origen de esta página
+  // (https://diegopozo.com) debe estar en ALLOWED_ORIGINS del Hub.
+  // Mientras esté vacío, la página corre en vista previa y NO guarda contactos.
+  HUB_URL: "https://nave-hub-sdp.soydiegopozo.workers.dev/api/capture/soydiegopozo",
+  // Aviso de privacidad del Hub, por ejemplo "https://hub.diegopozo.com/privacidad/soydiegopozo". Vacío = sin enlace.
+  PRIVACY_URL: "",
+  // Pixel de Meta de Soy Diego Pozo (el propio, no el de otro cliente). Vacío = no se carga el pixel.
+  // Con pixel, la página dispara Lead con el mismo event_id que usa el Hub (CAPI), para que Meta no lo cuente doble.
+  META_PIXEL_ID: "",
+  // Pon true cuando la masterclass esté activa: solo entonces aparece la invitación.
+  MASTERCLASS_ACTIVA: true
+};
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function show(el, on) { el.hidden = !on; }
+
+  /* ---------- logo con respaldo ---------- */
+  var logo = $("logoImg");
+  logo.addEventListener("error", function () { logo.style.display = "none"; $("logoWord").style.display = "inline"; });
+  if (logo.complete && logo.naturalWidth === 0) { logo.style.display = "none"; $("logoWord").style.display = "inline"; }
+
+  /* ---------- aviso corto y enlaces ---------- */
+  var toastTimer;
+  function toast(msg) {
+    var t = $("toast"); t.textContent = msg; t.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.hidden = true; }, 3800);
+  }
+  function wireLinks() {
+    document.querySelectorAll("[data-link]").forEach(function (a) {
+      if (a.getAttribute("data-wired")) return;
+      a.setAttribute("data-wired", "1");
+      if (CONFIG.WHATSAPP_GROUP_URL) { a.href = CONFIG.WHATSAPP_GROUP_URL; a.target = "_blank"; a.rel = "noopener"; }
+      else {
+        a.href = "#";
+        a.addEventListener("click", function (e) { e.preventDefault(); toast("Falta pegar el enlace del grupo general de WhatsApp (pendiente de Diego)."); });
+      }
+    });
+  }
+  wireLinks();
+  if (CONFIG.PRIVACY_URL) { var pl = $("privLink"); pl.querySelector("a").href = CONFIG.PRIVACY_URL; pl.hidden = false; }
+  if (CONFIG.MASTERCLASS_ACTIVA) $("salto").hidden = false;
+
+  /* ---------- barra de vista previa (se apaga sola) ---------- */
+  var missing = [];
+  if (!CONFIG.WHATSAPP_GROUP_URL) missing.push("enlace del grupo general");
+  if (!CONFIG.HUB_URL) missing.push("el Hub que guarda los contactos (HUB_URL)");
+  if (!CONFIG.MASTERCLASS_ACTIVA) missing.push("masterclass oculta hasta poner MASTERCLASS_ACTIVA en true");
+  if (missing.length) {
+    var bar = $("previewBar");
+    bar.innerHTML = "<b>Vista previa para revisión.</b> Falta conectar: " + missing.join(", ") + ".";
+    bar.hidden = false;
+  }
+
+  /* ---------- envío al Hub (POST /api/capture/soydiegopozo) ---------- */
+  var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "ad_id", "adset_id", "campaign_id"];
+  function cookie(n) {
+    var m = document.cookie.match("(?:^|; )" + n + "=([^;]*)");
+    return m ? decodeURIComponent(m[1]) : "";
+  }
+  var sessionId = (function () {
+    try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
+    return "s-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+  })();
+  function tracking() {
+    var q, utm = {};
+    try { q = new URLSearchParams(location.search); } catch (e) { q = { get: function () { return ""; } }; }
+    UTM_KEYS.forEach(function (k) { var v = q.get(k); if (v) utm[k] = String(v).slice(0, 120); });
+    return { fbp: cookie("_fbp"), fbc: cookie("_fbc"), fbclid: q.get("fbclid") || "", page_url: location.href, session_id: sessionId, utm: utm };
+  }
+  // El Hub exige nombre y WhatsApp en cada llamada: un mismo teléfono es un solo lead y las demás fuentes se suman a él.
+  function capturePayload(lead, source, data) {
+    var p = { source: source, contact: { name: lead.name, whatsapp: lead.phone }, consent: true, hp: $("fHp") ? $("fHp").value : "", tracking: tracking() };
+    if (data) p.data = data;
+    return p;
+  }
+  function HubError(status, message) { var e = new Error(message); e.status = status; return e; }
+  function sendToHub(payload) {
+    if (!CONFIG.HUB_URL) return Promise.resolve({ ok: true, preview: true });
+    var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 12000) : null;
+    return fetch(CONFIG.HUB_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) {
+      if (timer) clearTimeout(timer);
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (!r.ok) throw HubError(r.status, (d && d.error) || ("hub " + r.status));
+        return d || {};
+      });
+    }).then(function (d) {
+      // Pixel del navegador: solo si el Hub creó el lead, con el mismo event_id que usó el servidor (así Meta deduplica).
+      if (d.created && d.event_id && window.fbq) {
+        try { fbq("track", "Lead", { lead_source: payload.source, site: "soydiegopozo" }, { eventID: d.event_id }); } catch (e) {}
+      }
+      return { ok: true, created: !!d.created, ref: d.ref || null, event_id: d.event_id || null };
+    });
+  }
+  function errorText(e, fallback) {
+    if (e && e.status === 429) return "Demasiados intentos seguidos. Espera un rato e intenta de nuevo.";
+    if (e && e.status === 400 && /WhatsApp/i.test(e.message)) return "Revisa tu WhatsApp: escríbelo con lada (10 dígitos).";
+    if (e && e.status === 400 && /nombre/i.test(e.message)) return "Escribe tu nombre.";
+    return fallback;
+  }
+  function initPixel(id) {
+    if (!id || window.fbq) return;
+    !function (f, b, e, v, n, t, s) {
+      n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
+      t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+    }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+    fbq("init", id);
+    fbq("track", "PageView");
+  }
+  initPixel(CONFIG.META_PIXEL_ID);
+
+  /* ---------- quien ya se registró en este navegador ---------- */
+  var KEY = "nave-recursos-lead";
+  function getLead() {
+    try { var v = JSON.parse(localStorage.getItem(KEY) || "null"); return v && v.phone ? v : null; } catch (e) { return null; }
+  }
+  function setLead(l) { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (e) {} }
+  var lead = getLead();
+  var unlocked = false;
+
+  /* ---------- modal de registro ---------- */
+  var modal = $("modal"), lastFocus = null, context = "calculadora", busy = false;
+  var CALC_ABOUT = "Es gratis. Déjame tu WhatsApp y desbloqueas la calculadora al instante.";
+  function openModal(source, about) {
+    context = source;
+    lastFocus = document.activeElement;
+    $("mAbout").textContent = about;
+    show($("previewNotice"), !CONFIG.HUB_URL);
+    $("mForm").hidden = false; $("mOk").hidden = true; $("fErr").hidden = true;
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    setTimeout(function () { $("fNombre").focus(); }, 30);
+  }
+  function closeModal() {
+    modal.hidden = true; document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  $("mClose").addEventListener("click", closeModal);
+  modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !modal.hidden) closeModal(); });
+
+  $("lockBtn").addEventListener("click", function () { openModal("calculadora", CALC_ABOUT); });
+  $("calcCardBtn").addEventListener("click", function () {
+    if (unlocked) $("calculadora").scrollIntoView({ behavior: "smooth", block: "start" });
+    else openModal("calculadora", CALC_ABOUT);
+  });
+  document.querySelectorAll("[data-capture]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var name = b.getAttribute("data-capture"), source = b.getAttribute("data-source");
+      if (lead) {
+        // ya dejó su contacto: se suma este recurso a su mismo registro, sin pedirlo otra vez
+        b.disabled = true;
+        sendToHub(capturePayload(lead, source)).then(function (r) {
+          toast(r.preview ? "Vista previa: no se guardó porque falta conectar el Hub." : "Listo, te aviso cuando salga: " + name + ".");
+        }).catch(function (e) {
+          toast(errorText(e, "No pude guardarlo. Intenta de nuevo."));
+        }).then(function () { b.disabled = false; });
+      } else {
+        openModal(source, "Todavía lo estoy terminando. Déjame tu WhatsApp y te aviso cuando salga: " + name + ". Con tu registro también desbloqueas la calculadora.");
+      }
+    });
+  });
+
+  $("lead-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (busy) return;
+    var name = $("fNombre").value.trim();
+    var digits = $("fWa").value.replace(/\D/g, "");
+    var err = $("fErr"), msg = "";
+    if (name.length < 2) msg = "Escribe tu nombre.";
+    else if (digits.length < 10 || digits.length > 15) msg = "Escribe tu WhatsApp con lada (10 dígitos).";
+    if (msg) { err.textContent = msg; err.hidden = false; return; }
+    err.hidden = true;
+
+    var l = { name: name, phone: digits };
+    busy = true;
+    var btn = $("fSubmit"); btn.disabled = true; btn.textContent = "Guardando…";
+    sendToHub(capturePayload(l, context)).then(function (r) {
+      lead = l; setLead(l);
+      $("okTitle").textContent = "Listo, " + name.split(" ")[0];
+      $("okText").textContent = context === "calculadora"
+        ? "Ya puedes usar la calculadora. Entra también al grupo para enterarte de lo que sigue."
+        : "Te aviso cuando salga. Ya puedes usar la calculadora, y entra al grupo para enterarte primero.";
+      show($("okNotice"), !!r.preview);
+      $("mForm").hidden = true; $("mOk").hidden = false;
+      unlock(false);
+    }).catch(function (e) {
+      err.textContent = errorText(e, "No pude guardar tu registro. Revisa tu conexión e intenta de nuevo.");
+      err.hidden = false;
+    }).then(function () {
+      busy = false; btn.disabled = false; btn.textContent = "Mándame el recurso";
+    });
+  });
+  $("okUse").addEventListener("click", function () { closeModal(); unlock(true); $("calculadora").scrollIntoView({ behavior: "smooth", block: "start" }); });
+
+  /* ---------- desbloqueo: la calculadora entra a la página solo después del registro ---------- */
+  function unlock(scroll) {
+    if (unlocked) return;
+    unlocked = true;
+    var mount = $("calcMount");
+    mount.innerHTML = "";
+    mount.appendChild($("calcTpl").content.cloneNode(true));
+    wireLinks();
+    initCalc();
+    $("calcCardBtn").textContent = "Abrir la calculadora";
+    if (scroll) $("calculadora").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  if (lead) unlock(false);
+
+  /* ---------- calculadora ---------- */
+  function num(v) {
+    var s = String(v == null ? "" : v).replace(/[$\s,%]/g, "");
+    return s === "" ? NaN : Number(s);
+  }
+  function money(n) {
+    var neg = n < 0;
+    return (neg ? "−$" : "$") + Math.abs(n).toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function r2(n) { return Math.round(n * 100) / 100; }
+
+  function initCalc() {
+    var ids = ["precio", "entrega", "cierre", "conv", "actual"];
+    var last = null;
+    var LABEL = { verde: "Verde", amarillo: "Amarillo", rojo: "Rojo" };
+
+    function calc() {
+      var precio = num($("precio").value);
+      var entregaRaw = $("entrega").value.trim();
+      var entrega = entregaRaw === "" ? 0 : num(entregaRaw);
+      var cierre = num($("cierre").value);
+      var conv = num($("conv").value);
+      var actual = num($("actual").value);
+
+      var hasInput = ids.some(function (i) { return $(i).value.trim() !== ""; });
+      var err = "";
+      var ready = isFinite(precio) && isFinite(cierre) && isFinite(conv) && isFinite(entrega);
+
+      if (hasInput && ready) {
+        if (precio <= 0) err = "El precio por venta debe ser mayor que 0.";
+        else if (entrega < 0) err = "El costo de entrega no puede ser negativo.";
+        else if (cierre <= 0 || cierre > 100 || conv <= 0 || conv > 100) err = "Los porcentajes van entre 1 y 100.";
+        else if (precio - entrega <= 0) err = "Tu costo de entrega se come todo el precio: con estos números ningún anuncio sale rentable. Revisa el precio o el costo.";
+        else if ($("actual").value.trim() !== "" && (!isFinite(actual) || actual < 0)) err = "Revisa tu costo por compra actual.";
+      }
+
+      var valid = ready && !err && hasInput;
+      show($("emptyMsg"), !valid && !err);
+      show($("errMsg"), !!err);
+      $("errMsg").textContent = err;
+      show($("out"), valid);
+      show($("rules"), valid);
+      show($("light"), valid);
+      show($("saveBox"), valid);
+      show($("recap"), false);       // si cambia un número, el resultado guardado ya no aplica
+      $("saveErr").hidden = true;
+      if (!valid) { last = null; return; }
+
+      var maxVenta = precio - entrega;
+      var maxConv = maxVenta * (cierre / 100);
+      var maxClic = maxConv * (conv / 100);
+      $("mVenta").textContent = money(maxVenta);
+      $("mConv").textContent = money(maxConv);
+      $("mClic").textContent = money(maxClic);
+      $("aConv").textContent = money(maxConv * 2);
+      $("aClic").textContent = money(maxClic * 2);
+
+      var hasActual = $("actual").value.trim() !== "" && isFinite(actual);
+      show($("margenBox"), hasActual);
+      var state = "none", msg = "Mete tu costo por compra actual.", ratioTxt = "", tag = "Semáforo", margen = null;
+      if (hasActual) {
+        margen = maxVenta - actual;
+        $("mMargen").textContent = money(margen);
+        $("margenBox").classList.toggle("neg", margen < 0);
+        var ratio = actual / maxVenta;
+        ratioTxt = "Tu costo por compra es " + Math.round(ratio * 100) + "% de lo máximo que puedes pagar.";
+        if (ratio <= 0.70 + 1e-9) { state = "verde"; tag = "Verde"; msg = "Puedes subirle 20% si ya tienes 5+ ventas."; }
+        else if (ratio <= 1 + 1e-9) { state = "amarillo"; tag = "Amarillo"; msg = "Espera, no le subas."; }
+        else { state = "rojo"; tag = "Rojo"; msg = "Apágalo o revísalo. Pagas más de lo que deja la venta."; }
+      }
+      $("light").setAttribute("data-s", state);
+      $("lightTag").textContent = tag;
+      $("lightMsg").textContent = msg;
+      $("lightRatio").textContent = ratioTxt;
+      document.querySelectorAll("#rules li").forEach(function (li) {
+        var r = li.getAttribute("data-r");
+        li.classList.toggle("on", r === state || (r === "extra" && state !== "none"));
+      });
+
+      last = {
+        precio: r2(precio),
+        costo_por_compra: hasActual ? r2(actual) : null,
+        semaforo: state === "none" ? null : state,
+        max_venta: r2(maxVenta), max_conversacion: r2(maxConv), max_clic: r2(maxClic),
+        _margen: margen, _msg: msg
+      };
+    }
+    ids.forEach(function (i) { $(i).addEventListener("input", calc); });
+
+    $("presetBtn").addEventListener("click", function () {
+      $("precio").value = "199";
+      $("entrega").value = "0";
+      $("cierre").value = "10";
+      $("conv").value = "20";
+      $("actual").value = "190.29";
+      show($("presetNote"), true);
+      calc();
+      $("results").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    /* segundo envío: el resultado se guarda en el mismo lead (mismo teléfono) */
+    $("saveBtn").addEventListener("click", function () {
+      if (!last || !lead) return;
+      var b = $("saveBtn"), errEl = $("saveErr");
+      b.disabled = true; b.textContent = "Guardando…"; errEl.hidden = true;
+      var result = { precio: last.precio, costo_por_compra: last.costo_por_compra, semaforo: last.semaforo,
+                     max_venta: last.max_venta, max_conversacion: last.max_conversacion, max_clic: last.max_clic };
+      sendToHub(capturePayload(lead, "calculadora", result)).then(function (r) {
+        var rows = [["Máximo por venta", money(last.max_venta)], ["Máximo por conversación", money(last.max_conversacion)],
+                    ["Máximo por clic", money(last.max_clic)]];
+        if (last.costo_por_compra != null) {
+          rows.push(["Tu costo por compra", money(last.costo_por_compra)]);
+          rows.push(["Margen por venta", money(last._margen)]);
+          rows.push(["Semáforo", LABEL[last.semaforo]]);
+        }
+        $("recapList").innerHTML = rows.map(function (x) { return "<li><span>" + x[0] + "</span><b>" + x[1] + "</b></li>"; }).join("");
+        show($("saveBox"), false);
+        show($("recap"), true);
+        $("recap").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        if (r.preview) toast("Vista previa: el resultado no se guardó porque falta conectar el Hub.");
+      }).catch(function (e) {
+        errEl.textContent = errorText(e, "No pude guardar tu resultado. Intenta de nuevo."); errEl.hidden = false;
+      }).then(function () { b.disabled = false; b.textContent = "Guardar mi resultado"; });
+    });
+    calc();
+  }
+})();
+</script>
+</body>
+</html>
