@@ -2,6 +2,31 @@
 <html lang="es-MX">
 <head>
 <meta charset="UTF-8">
+<!-- CANDADO DE RECURSOS · pega este bloque COMPLETO dentro del <head> de recursos.html, lo más arriba posible
+     (antes de cualquier otro <script>). Quien no tenga pase válido va al quiz y, al terminarlo, regresa aquí. -->
+<style>html{visibility:hidden}</style>
+<script>
+(function () {
+  var HUB = 'https://hub.diegopozo.com', SLUG = 'soydiegopozo', KEY = 'nave_pass_' + SLUG;
+  var u = new URL(location.href), t = u.searchParams.get('p') || '';
+  if (t) {
+    try { localStorage.setItem(KEY, t); } catch (e) {}
+    u.searchParams.delete('p');
+    history.replaceState(null, '', u.toString());   // el pase no se queda en la barra de direcciones
+  } else {
+    try { t = localStorage.getItem(KEY) || ''; } catch (e) {}
+  }
+  function irAlQuiz() {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    location.replace(HUB + '/q/' + SLUG + '?return=' + encodeURIComponent(u.origin + u.pathname));
+  }
+  if (!t) return irAlQuiz();
+  fetch(HUB + '/api/pass/' + SLUG + '?t=' + encodeURIComponent(t))
+    .then(function (r) { return r.json(); })
+    .then(function (d) { if (d && d.ok) document.documentElement.style.visibility = 'visible'; else irAlQuiz(); })
+    .catch(irAlQuiz);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Recursos gratis para conseguir clientes | Soy Diego Pozo</title>
 <meta name="description" content="Calculadora, reto y plantillas gratis para conseguir clientes con tu propio sistema de tráfico, sin perder dinero ni depender de una agencia.">
@@ -258,17 +283,16 @@ footer .proof{color:var(--fg);font-weight:600}
         <div class="lock-ic" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
         </div>
-        <h3>Es gratis, pero solo para quienes se registran</h3>
-        <p>Déjame tus datos y desbloqueas la calculadora al instante. Con ella sabes:</p>
+        <h3>Abriendo tu calculadora…</h3>
+        <p>Con ella sabes:</p>
         <ul>
           <li>Lo máximo que puedes pagar por venta, por conversación y por clic.</li>
           <li>Si tu costo por compra está en verde, en amarillo o en rojo.</li>
         </ul>
-        <button type="button" class="btn block" id="lockBtn">Desbloquear la calculadora</button>
-      </div>
+              </div>
     </div>
 
-    <!-- La calculadora vive aquí y solo se inserta en la página después del registro -->
+    <!-- La calculadora vive aquí y se inserta en la página al entrar (ya hiciste el diagnóstico) -->
     <template id="calcTpl">
     <div class="card calc">
       <div class="inputs">
@@ -371,7 +395,7 @@ footer .proof{color:var(--fg);font-weight:600}
         </div>
         <h3>Calculadora NAVE con Semáforo</h3>
         <p>Descubre cuánto puedes pagar por venta, por conversación y por clic sin perder dinero.</p>
-        <button type="button" class="btn" id="calcCardBtn">Desbloquear gratis</button>
+        <button type="button" class="btn" id="calcCardBtn">Abrir la calculadora</button>
       </article>
 
       <article class="card res">
@@ -434,46 +458,6 @@ footer .proof{color:var(--fg);font-weight:600}
   </footer>
 </div>
 
-<!-- MODAL DE CAPTURA -->
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
-  <div class="box">
-    <button class="close" type="button" id="mClose" aria-label="Cerrar">&times;</button>
-    <div id="mForm">
-      <h3 id="mTitle">Déjame tus datos y te mando el recurso</h3>
-      <p class="about" id="mAbout"></p>
-      <form id="lead-form" novalidate>
-        <p class="notice" id="previewNotice" hidden>Vista previa: todavía no está conectado el Hub, así que el contacto NO se guarda.</p>
-        <label class="f">
-          <span class="l">Tu nombre</span>
-          <span class="field"><input id="fNombre" name="name" autocomplete="given-name" required placeholder="Cómo te llamas"></span>
-        </label>
-        <label class="f">
-          <span class="l">Tu correo</span>
-          <span class="field"><input id="fMail" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="tucorreo@gmail.com"></span>
-        </label>
-        <label class="f">
-          <span class="l">Tu WhatsApp</span>
-          <span class="field"><input id="fWa" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="998 123 4567"></span>
-        </label>
-        <div class="hpw" aria-hidden="true"><label>Sitio web <input id="fHp" name="website" tabindex="-1" autocomplete="off"></label></div>
-        <p class="err" id="fErr" hidden></p>
-        <button class="btn block" type="submit" id="fSubmit">Mándame el recurso</button>
-      </form>
-      <p class="priv" id="privLine">Al enviar, aceptas que use tu nombre, tu correo y tu WhatsApp solo para darte acceso y avisarte de recursos nuevos.<span id="privLink" hidden> <a href="#" target="_blank" rel="noopener">Aviso de privacidad</a></span></p>
-    </div>
-
-    <div id="mOk" class="ok" hidden>
-      <h3 id="okTitle">Listo</h3>
-      <p class="about" id="okText"></p>
-      <p class="notice" id="okNotice" hidden>Vista previa: el contacto no se guardó porque falta conectar el Hub.</p>
-      <div style="display:grid;gap:10px">
-        <button type="button" class="btn block" id="okUse">Usar la calculadora</button>
-        <a class="btn ghost block" data-link="group" href="#">Unirme al grupo de WhatsApp →</a>
-      </div>
-    </div>
-  </div>
-</div>
-
 <div class="toast" id="toast" hidden></div>
 
 <script>
@@ -483,11 +467,10 @@ footer .proof{color:var(--fg);font-weight:600}
 var CONFIG = {
   // Enlace del grupo GENERAL de WhatsApp (no el de Operación NAVE).
   WHATSAPP_GROUP_URL: "https://chat.whatsapp.com/Jdp7QZyar4b26ws6R0Q68c",
-  // Endpoint de captura del Hub propio de Soy Diego Pozo (POST, JSON). Termina en /api/capture/soydiegopozo.
-  // Ejemplo: "https://hub.diegopozo.com/api/capture/soydiegopozo". El origen de esta página
+  // Endpoint del Hub para sumar recursos al lead que ya hizo el quiz (POST, JSON, con su pase). El origen de esta página
   // (https://diegopozo.com) debe estar en ALLOWED_ORIGINS del Hub.
   // Mientras esté vacío, la página corre en vista previa y NO guarda contactos.
-  HUB_URL: "https://nave-hub-sdp.soydiegopozo.workers.dev/api/capture/soydiegopozo",
+  HUB_URL: "https://hub.diegopozo.com/api/interest/soydiegopozo",
   // Aviso de privacidad del Hub, por ejemplo "https://hub.diegopozo.com/privacidad/soydiegopozo". Vacío = sin enlace.
   PRIVACY_URL: "",
   // Pixel de Meta de Soy Diego Pozo (el propio, no el de otro cliente). Vacío = no se carga el pixel.
@@ -524,7 +507,6 @@ var CONFIG = {
     });
   }
   wireLinks();
-  if (CONFIG.PRIVACY_URL) { var pl = $("privLink"); pl.querySelector("a").href = CONFIG.PRIVACY_URL; pl.hidden = false; }
   if (CONFIG.MASTERCLASS_ACTIVA) $("salto").hidden = false;
 
   /* ---------- barra de vista previa (se apaga sola) ---------- */
@@ -554,10 +536,9 @@ var CONFIG = {
     UTM_KEYS.forEach(function (k) { var v = q.get(k); if (v) utm[k] = String(v).slice(0, 120); });
     return { fbp: cookie("_fbp"), fbc: cookie("_fbc"), fbclid: q.get("fbclid") || "", page_url: location.href, session_id: sessionId, utm: utm };
   }
-  // El Hub exige nombre y WhatsApp en cada llamada: un mismo teléfono es un solo lead y las demás fuentes se suman a él.
+  // Con el candado, el quiz es el único registro: aquí solo se manda el pase y lo que el visitante hace en la página.
   function capturePayload(lead, source, data) {
-    var p = { source: source, contact: { name: lead.name, whatsapp: lead.phone }, consent: true, hp: $("fHp") ? $("fHp").value : "", tracking: tracking() };
-    if (lead.email) p.contact.email = lead.email;
+    var p = { pass: lead.pass, source: source };
     if (data) p.data = data;
     return p;
   }
@@ -586,6 +567,11 @@ var CONFIG = {
     });
   }
   function errorText(e, fallback) {
+    if (e && e.status === 403) {
+      try { localStorage.removeItem("nave_pass_soydiegopozo"); } catch (x) {}
+      setTimeout(function () { location.reload(); }, 1500);
+      return "Tu acceso venció. Te llevo otra vez al diagnóstico…";
+    }
     if (e && e.status === 429) return "Demasiados intentos seguidos. Espera un rato e intenta de nuevo.";
     if (e && e.status === 400 && /WhatsApp/i.test(e.message)) return "Revisa tu WhatsApp: escríbelo con lada (10 dígitos).";
     if (e && e.status === 400 && /nombre/i.test(e.message)) return "Escribe tu nombre.";
@@ -604,93 +590,30 @@ var CONFIG = {
   }
   initPixel(CONFIG.META_PIXEL_ID);
 
-  /* ---------- quien ya se registró en este navegador ---------- */
-  var KEY = "nave-recursos-lead";
-  function getLead() {
-    try { var v = JSON.parse(localStorage.getItem(KEY) || "null"); return v && v.phone ? v : null; } catch (e) { return null; }
-  }
-  function setLead(l) { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (e) {} }
-  var lead = getLead();
+  /* ---------- pase del quiz (lo guarda el candado del <head>) ---------- */
+  var lead = (function () {
+    try { var t = localStorage.getItem("nave_pass_soydiegopozo"); return t ? { pass: t } : null; } catch (e) { return null; }
+  })();
   var unlocked = false;
 
-  /* ---------- modal de registro ---------- */
-  var modal = $("modal"), lastFocus = null, context = "calculadora", busy = false;
-  var CALC_ABOUT = "Es gratis. Déjame tus datos y desbloqueas la calculadora al instante.";
-  function openModal(source, about) {
-    context = source;
-    lastFocus = document.activeElement;
-    $("mAbout").textContent = about;
-    show($("previewNotice"), !CONFIG.HUB_URL);
-    $("mForm").hidden = false; $("mOk").hidden = true; $("fErr").hidden = true;
-    modal.hidden = false;
-    document.body.style.overflow = "hidden";
-    setTimeout(function () { $("fNombre").focus(); }, 30);
-  }
-  function closeModal() {
-    modal.hidden = true; document.body.style.overflow = "";
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-  }
-  $("mClose").addEventListener("click", closeModal);
-  modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !modal.hidden) closeModal(); });
-
-  $("lockBtn").addEventListener("click", function () { openModal("calculadora", CALC_ABOUT); });
-  $("calcCardBtn").addEventListener("click", function () {
-    if (unlocked) $("calculadora").scrollIntoView({ behavior: "smooth", block: "start" });
-    else openModal("calculadora", CALC_ABOUT);
-  });
+  $("calcCardBtn").addEventListener("click", function () { $("calculadora").scrollIntoView({ behavior: "smooth", block: "start" }); });
   document.querySelectorAll("[data-capture]").forEach(function (b) {
     b.addEventListener("click", function () {
       var name = b.getAttribute("data-capture"), source = b.getAttribute("data-source");
-      if (lead) {
-        // ya dejó su contacto: se suma este recurso a su mismo registro, sin pedirlo otra vez
-        b.disabled = true;
-        sendToHub(capturePayload(lead, source)).then(function (r) {
-          toast(r.preview ? "Vista previa: no se guardó porque falta conectar el Hub." : "Listo, te aviso cuando salga: " + name + ".");
-        }).catch(function (e) {
-          toast(errorText(e, "No pude guardarlo. Intenta de nuevo."));
-        }).then(function () { b.disabled = false; });
-      } else {
-        openModal(source, "Todavía lo estoy terminando. Déjame tus datos y te aviso cuando salga: " + name + ". Con tu registro también desbloqueas la calculadora.");
-      }
+      if (!lead) return;
+      // Ya hizo el diagnóstico: se suma este recurso a su mismo registro, sin pedir sus datos otra vez.
+      b.disabled = true;
+      sendToHub(capturePayload(lead, source)).then(function () {
+        b.textContent = "Listo, te aviso ✓";
+        toast("Listo, te aviso cuando salga: " + name + ".");
+      }).catch(function (e) {
+        b.disabled = false;
+        toast(errorText(e, "No pude guardarlo. Intenta de nuevo."));
+      });
     });
   });
 
-  $("lead-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (busy) return;
-    var name = $("fNombre").value.trim();
-    var email = $("fMail").value.trim().toLowerCase();
-    var digits = $("fWa").value.replace(/\D/g, "");
-    var err = $("fErr"), msg = "";
-    if (name.length < 2) msg = "Escribe tu nombre.";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) msg = "Escribe un correo válido.";
-    else if (digits.length < 10 || digits.length > 15) msg = "Escribe tu WhatsApp con lada (10 dígitos).";
-    if (msg) { err.textContent = msg; err.hidden = false; return; }
-    err.hidden = true;
-
-    var l = { name: name, phone: digits, email: email };
-    busy = true;
-    var btn = $("fSubmit"); btn.disabled = true; btn.textContent = "Guardando…";
-    sendToHub(capturePayload(l, context)).then(function (r) {
-      lead = l; setLead(l);
-      $("okTitle").textContent = "Listo, " + name.split(" ")[0];
-      $("okText").textContent = context === "calculadora"
-        ? "Ya puedes usar la calculadora. Entra también al grupo para enterarte de lo que sigue."
-        : "Te aviso cuando salga. Ya puedes usar la calculadora, y entra al grupo para enterarte primero.";
-      show($("okNotice"), !!r.preview);
-      $("mForm").hidden = true; $("mOk").hidden = false;
-      unlock(false);
-    }).catch(function (e) {
-      err.textContent = errorText(e, "No pude guardar tu registro. Revisa tu conexión e intenta de nuevo.");
-      err.hidden = false;
-    }).then(function () {
-      busy = false; btn.disabled = false; btn.textContent = "Mándame el recurso";
-    });
-  });
-  $("okUse").addEventListener("click", function () { closeModal(); unlock(true); $("calculadora").scrollIntoView({ behavior: "smooth", block: "start" }); });
-
-  /* ---------- desbloqueo: la calculadora entra a la página solo después del registro ---------- */
+  /* ---------- la calculadora entra a la página al abrirla (el candado ya validó el pase) ---------- */
   function unlock(scroll) {
     if (unlocked) return;
     unlocked = true;
@@ -702,7 +625,7 @@ var CONFIG = {
     $("calcCardBtn").textContent = "Abrir la calculadora";
     if (scroll) $("calculadora").scrollIntoView({ behavior: "smooth", block: "start" });
   }
-  if (lead) unlock(false);
+  unlock(false);
 
   /* ---------- calculadora ---------- */
   function num(v) {
