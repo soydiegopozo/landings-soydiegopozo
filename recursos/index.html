@@ -18,7 +18,7 @@
   }
   function irAlQuiz() {
     try { localStorage.removeItem(KEY); } catch (e) {}
-    location.replace(HUB + '/q/' + SLUG + '?return=' + encodeURIComponent(u.origin + u.pathname));
+    location.replace(HUB + '/q/diagnostico?return=' + encodeURIComponent(u.origin + u.pathname));
   }
   if (!t) return irAlQuiz();
   fetch(HUB + '/api/pass/' + SLUG + '?t=' + encodeURIComponent(t))
