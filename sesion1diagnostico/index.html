@@ -35,6 +35,10 @@ textarea{min-height:80px;resize:vertical}
 .nav{display:flex;gap:10px;margin-top:20px}
 button{font:inherit;font-weight:700;border-radius:12px;padding:14px 20px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink)}
 button.go{background:var(--lime);border-color:var(--lime);color:var(--bg);flex:1}
+.calc{margin-top:12px;border:1px dashed var(--lime);border-radius:10px;padding:12px}
+.calc label{display:block;font-size:14px;color:var(--soft);margin-top:8px}
+.calc input{margin-top:4px}
+.calc p{margin-top:10px;color:var(--lime);font-weight:700;font-size:15px}
 .err{color:var(--bad);display:none;margin-top:12px;font-weight:700}
 .score{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
 .score div.top{display:flex;justify-content:space-between;font-weight:700}
@@ -67,7 +71,7 @@ var STEPS = [
  ]},
  {k:"Tus números", t:"Tu negocio <em>hoy</em>", s:"Si no sabes un dato exacto, pon tu mejor estimación.", q:[
   ["producto","¿Cuál es tu producto o servicio principal?","text"],
-  ["ticket","Ticket promedio: ¿cuánto te paga un cliente por compra? (MXN)","text","Ej. 1,500"],
+  ["ticket","Ticket promedio: ¿cuánto te paga un cliente por compra? (MXN)","text","Es lo que vendiste en un periodo dividido entre el número de ventas. Usa la calculadora o escribe tu estimación."],
   ["clientes","¿Cuántos clientes o ventas tienes al mes?","text"],
   ["facturacion","¿Cuánto vendes al mes? (MXN)","select",["Todavía no vendo","Menos de $20,000","$20,000 a $50,000","$50,000 a $150,000","$150,000 a $500,000","Más de $500,000"]],
   ["inversion","¿Cuánto inviertes al mes en anuncios? (MXN)","select",["Nada todavía","Menos de $3,000","$3,000 a $10,000","$10,000 a $30,000","Más de $30,000"]],
@@ -79,7 +83,7 @@ var STEPS = [
   ["a3","¿Sabes qué sueña o quiere lograr?","radio",["No","Me lo imagino","Más o menos, lo he platicado","Sí, lo uso en mis mensajes"]],
   ["a4","¿Has investigado a tu cliente?","radio",["Nunca","He visto a la competencia","He leído comentarios y reseñas","He entrevistado clientes y revisado comentarios"]],
   ["a5","¿Sabes qué tan listo está para comprar quien te ve?","radio",["No sé qué es eso","Le hablo igual a todos","Distingo a quien ya me conoce de quien no","Tengo un mensaje distinto para cada uno"]],
-  ["aTxt","Describe a tu mejor cliente y lo que más le preocupa","textarea","",1]
+  ["aTxt","Describe a tu mejor cliente y lo que más le preocupa","textarea","Ejemplo: «Mamá de 38 años que trabaja, ya intentó varias dietas y le preocupa volver a subir de peso».",1]
  ]},
  {k:"Pilar 2 de 3 · Oferta", t:"Lo que <em>ofreces</em>", pilar:"Oferta", q:[
   ["o1","¿Se entiende en una frase qué vendes y qué resultado da?","radio",["Me cuesta explicarlo","Explico lo que hago, no el resultado","Digo el resultado, pero no siempre se entiende","Sí, se entiende a la primera"]],
@@ -87,7 +91,7 @@ var STEPS = [
   ["o3","¿Tienes pruebas de que funciona?","radio",["Todavía no","Algunos comentarios sueltos","Testimonios guardados","Casos con resultados que uso al vender"]],
   ["o4","¿Das algo útil gratis para atraer interesados (imán)?","radio",["No","Lo he pensado","Tengo uno, casi no lo uso","Sí, y me trae contactos"]],
   ["o5","¿Tienes un siguiente paso para quien ya te compró?","radio",["No, compra una vez","A veces le ofrezco algo","Tengo otro producto o servicio","Tengo una escalera: entrada, principal y recompra"]],
-  ["oTxt","Escribe tu oferta como se la dices a un cliente (con precio)","textarea","",1]
+  ["oTxt","Escribe tu oferta como se la dices a un cliente (con precio)","textarea","Ejemplo: «Plan de nutrición de 8 semanas para mujeres que quieren bajar de peso sin dejar de comer lo que les gusta. Incluye menú semanal, 4 consultas y apoyo por WhatsApp. $2,400 MXN».",1]
  ]},
  {k:"Pilar 3 de 3 · Sistema de ventas online", t:"De tu anuncio a la <em>venta</em>", pilar:"Sistema de ventas", q:[
   ["s1","¿Cómo anuncias hoy?","radio",["No hago anuncios","Impulso publicaciones","Hago campañas en el administrador de anuncios","Hago campañas, pruebo y mido"]],
@@ -125,6 +129,10 @@ form.innerHTML = STEPS.map(function(st,i){
       else if(type==="textarea") h+='<textarea id="'+id+'" name="'+id+'">'+esc(v)+'</textarea>';
       else h+='<input id="'+id+'" name="'+id+'" type="'+type+'" value="'+esc(v)+'">';
     }
+    if(id==="ticket") h+='<div class="calc"><b>Calculadora</b>'+
+      '<label>Total vendido en el último mes (MXN)<input type="text" inputmode="decimal" id="cTotal" placeholder="Ej. 30,000"></label>'+
+      '<label>Número de ventas en ese mes<input type="text" inputmode="numeric" id="cVentas" placeholder="Ej. 20"></label>'+
+      '<p id="cRes" aria-live="polite">Llena los dos datos y lo calculamos.</p></div>';
     h+='</div>';
   });
   var last=i===STEPS.length-1;
@@ -139,6 +147,15 @@ function show(i){
   document.getElementById("prog").style.width=(i/STEPS.length*100)+"%";
   window.scrollTo(0,0);
 }
+function num(id){ return Number(document.getElementById(id).value.replace(/[^0-9.]/g,"")); }
+form.addEventListener("input",function(e){
+  if(e.target.id!=="cTotal"&&e.target.id!=="cVentas") return;
+  var t=num("cTotal"), n=num("cVentas"), r=document.getElementById("cRes");
+  if(!(t>0&&n>0)){ r.textContent="Llena los dos datos y lo calculamos."; return; }
+  var x=Math.round(t/n).toLocaleString("es-MX");
+  form.elements.ticket.value=x;
+  r.textContent="Tu ticket promedio es $"+x+" MXN. Ya lo pusimos arriba.";
+});
 form.addEventListener("input",save);
 form.addEventListener("click",function(e){ if(e.target.hasAttribute("data-back")) show(cur-1); });
 form.addEventListener("submit",function(e){
